@@ -18,9 +18,6 @@
     "start": "node dist/index.js",
     "start:http": "node dist/http-server.js",
     "build:db": "node --import tsx scripts/build-db.ts",
-    "build:db:vercel-current": "DIGDIR_NORWEGIAN_LAW_BUILD_DB_PATH=data/database.vercel-current.db DIGDIR_NORWEGIAN_LAW_INCLUDE_LOVTIDEND=0 node --import tsx scripts/build-db.ts",
-    "build:vercel": "next build --webpack",
-    "dev:vercel": "next dev",
     "check-updates": "node --import tsx scripts/check-updates.ts",
     "publicdata:list": "node --import tsx scripts/publicdata-list.ts",
     "publicdata:sync": "node --import tsx scripts/publicdata-sync.ts",
@@ -46,26 +43,16 @@
   "license": "Apache-2.0",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
-    "better-sqlite3": "^12.9.0",
-    "mcp-handler": "^1.1.0",
-    "next": "^16.4.6",
-    "react": "^19.2.5",
-    "react-dom": "^19.2.5"
+    "better-sqlite3": "^12.9.0"
   },
   "devDependencies": {
     "@types/better-sqlite3": "^7.6.13",
     "@types/jsdom": "^28.0.1",
     "@types/node": "^25.6.0",
-    "@types/react": "19.2.14",
     "fast-xml-parser": "^5.12.1",
     "jsdom": "^29.1.0",
     "tsx": "^4.21.0",
     "typescript": "^6.0.3",
     "vitest": "^4.1.12"
-  },
-  "overrides": {
-    "mcp-handler": {
-      "@modelcontextprotocol/sdk": "$@modelcontextprotocol/sdk"
-    }
   }
 }
