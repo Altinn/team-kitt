@@ -45,10 +45,10 @@
   "author": "",
   "license": "Apache-2.0",
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.26.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "better-sqlite3": "^12.9.0",
     "mcp-handler": "^1.1.0",
-    "next": "^16.2.4",
+    "next": "^16.4.6",
     "react": "^19.2.5",
     "react-dom": "^19.2.5"
   },
@@ -57,10 +57,15 @@
     "@types/jsdom": "^28.0.1",
     "@types/node": "^25.6.0",
     "@types/react": "19.2.14",
-    "fast-xml-parser": "^5.7.2",
+    "fast-xml-parser": "^5.12.1",
     "jsdom": "^29.1.0",
     "tsx": "^4.21.0",
     "typescript": "^6.0.3",
-    "vitest": "^4.1.5"
+    "vitest": "^4.1.12"
+  },
+  "overrides": {
+    "mcp-handler": {
+      "@modelcontextprotocol/sdk": "$@modelcontextprotocol/sdk"
+    }
   }
 }
