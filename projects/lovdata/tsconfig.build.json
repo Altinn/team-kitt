@@ -6,9 +6,12 @@
     "declaration": true,
     "sourceMap": true,
     "noEmit": false,
-    "allowJs": false,
     "incremental": false
   },
-  "include": ["src/**/*"],
-  "exclude": ["app", ".next", "node_modules"]
+  "include": [
+    "src/**/*"
+  ],
+  "exclude": [
+    "node_modules"
+  ]
 }
