@@ -11,6 +11,10 @@ source:
   repository: Altinn/team-kitt
   path: kitt-skills/digdir-pptx
 install:
+  claude:
+    marketplace: Altinn/team-kitt
+    marketplaceName: kitt-skills
+    plugin: digdir-pptx
   apm:
     package: Altinn/team-kitt/kitt-skills/digdir-pptx
 tags:
