@@ -1,0 +1,8 @@
+# KI Hub discovery: tells kihub.digdir.no where this repo keeps its artifacts.
+# Only the folders listed here are scanned. Each immediate subfolder of a listed
+# folder is one artifact and must hold an artifact.yaml.
+schemaVersion: 1
+discovery:
+  artifactDirs:
+    skill:
+      - kitt-skills

@@ -1,0 +1,20 @@
+id: digdir.digdir-pptx
+type: skill
+name: Digdir-presentasjoner (PowerPoint-mal)
+version: 0.2.0
+description: Bygger nye PowerPoint-presentasjoner fra Digdirs mal med ikoner, illustrasjoner og designelementer fra profilveilederen. Spør alltid brukeren først om Digdir-malen skal brukes, og skriver aldri om eksisterende presentasjoner uten at brukeren ber om det.
+owner:
+  team: AI Enablement
+  contact: ai-team@digdir.no
+source:
+  provider: github
+  repository: Altinn/team-kitt
+  path: kitt-skills/digdir-pptx
+tags:
+  - powerpoint
+  - presentasjon
+  - visuell-profil
+  - claude-skill
+visibility: internal
+lifecycle:
+  status: experimental
