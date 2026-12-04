@@ -16,8 +16,13 @@ Velg den måten som passer deg. Alle henter skillen rett fra
 
 ### I Claude-appen (claude.ai og Claude Desktop)
 
-1. Gå til **Customize → Plugins** ([claude.ai/customize/plugins](https://claude.ai/customize/plugins)).
-2. Velg **Add → Add marketplace**, skriv `Altinn/team-kitt` og legg den til.
+1. Åpne **Plugins** i sidemenyen i Claude.
+2. Velg **Add → Add marketplace** og skriv inn navnet på markedsplassen:
+
+   ```text
+   Altinn/team-kitt
+   ```
+
 3. Finn **digdir-pptx** i listen og velg **Add**.
 4. Sjekk at **Code execution and file creation** er slått på under **Settings → Capabilities**.
    Skillen trenger det for å lage `.pptx`-filen.
