@@ -8,7 +8,7 @@ owner:
   contact: ai-team@digdir.no
 source:
   provider: github
-  repository: digdir/DITT-REPO-NAVN
+  repository: Altinn/team-kitt
   path: agents/support-copilot
 tags:
   - support
