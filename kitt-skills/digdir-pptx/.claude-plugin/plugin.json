@@ -1,0 +1,9 @@
+{
+  "name": "digdir-pptx",
+  "description": "Digdirs PowerPoint-mal med ikoner og illustrasjoner. Les denne når brukeren ber om en ny presentasjon, PowerPoint, foiler eller slides, og spør alltid brukeren først om Digdir-malen skal brukes. Bruk malen bare etter at brukeren har svart ja. Eksisterende presentasjoner skrives aldri om til malen uten at brukeren ber om det.",
+  "version": "0.2.1",
+  "author": {
+    "name": "Dirk Stuart Lammering",
+    "email": "dirk.stuart.lammering@digdir.no"
+  }
+}
