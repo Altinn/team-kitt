@@ -11,19 +11,31 @@ leverer `.pptx`-filen. Eksisterende presentasjoner skrives aldri om til malen ut
 
 ## Installere
 
-Velg én av måtene under. Alle henter skillen rett fra
+Velg den måten som passer deg. Alle henter skillen rett fra
 [Altinn/team-kitt](https://github.com/Altinn/team-kitt/tree/main/kitt-skills/digdir-pptx).
 
-### Claude Code: som plugin (anbefalt)
+### I Claude-appen (claude.ai og Claude Desktop)
 
-I en Claude Code-økt:
+1. Gå til **Customize → Plugins** ([claude.ai/customize/plugins](https://claude.ai/customize/plugins)).
+2. Velg **Add → Add marketplace**, skriv `Altinn/team-kitt` og legg den til.
+3. Finn **digdir-pptx** i listen og velg **Add**.
+4. Sjekk at **Code execution and file creation** er slått på under **Settings → Capabilities**.
+   Skillen trenger det for å lage `.pptx`-filen.
+
+**For administratorer i Claude:** en eier av organisasjonen kan legge skillen ut for alle under
+**Organization settings → Plugins & skills**, og velge om den skal være tilgjengelig eller
+installert som standard.
+
+### I Claude Code
+
+Skriv dette i en Claude Code-økt:
 
 ```text
 /plugin marketplace add Altinn/team-kitt
 /plugin install digdir-pptx@kitt-skills
 ```
 
-Eller fra terminalen:
+Eller i terminalen:
 
 ```bash
 claude plugin marketplace add Altinn/team-kitt
@@ -32,27 +44,22 @@ claude plugin install digdir-pptx@kitt-skills
 
 Oppdater senere med `claude plugin marketplace update kitt-skills`.
 
-### Claude, Codex, Cursor, Copilot og andre agenter: med `npx skills`
+### Andre agenter (Codex, Cursor, Copilot med flere)
 
 ```bash
 npx skills add Altinn/team-kitt --skill digdir-pptx
 ```
 
 Kommandoen spør hvilke agenter skillen skal installeres for. Legg til `-g` for å installere den for
-alle prosjektene dine, eller `-a claude-code` for å velge agent direkte. Krever Node.js 22.
+alle prosjektene dine. Krever Node.js 22.
 
 ### Med APM (Agent Package Manager)
+
+Bare hvis du allerede bruker APM:
 
 ```bash
 apm install Altinn/team-kitt/kitt-skills/digdir-pptx
 ```
-
-Kjøres i prosjektmappen. APM legger skillen i `.claude/skills/` og låser versjonen i `apm.lock.yaml`.
-
-### Claude-appen (claude.ai og Claude Desktop)
-
-Legg til `Altinn/team-kitt` som markedsplass for plugins i Claude, og installer `digdir-pptx`
-derfra. Skillen trenger at kodekjøring er slått på.
 
 ## Bruke
 
