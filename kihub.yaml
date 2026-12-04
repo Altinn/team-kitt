@@ -4,7 +4,5 @@
 schemaVersion: 1
 discovery:
   artifactDirs:
-    agent:
-      - agents
     skill:
       - kitt-skills
