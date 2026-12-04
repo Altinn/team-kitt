@@ -1,0 +1,15 @@
+{
+  "name": "kitt-skills",
+  "owner": {
+    "name": "Team KITT, Digdir"
+  },
+  "description": "Skills fra Team KITT i Digdir.",
+  "plugins": [
+    {
+      "name": "digdir-pptx",
+      "source": "./kitt-skills/digdir-pptx",
+      "description": "Lager nye PowerPoint-presentasjoner fra Digdirs mal med ikoner, illustrasjoner og designelementer fra profilveilederen.",
+      "version": "0.2.1"
+    }
+  ]
+}
