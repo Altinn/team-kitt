@@ -36,14 +36,14 @@ The stdio server starts from the built JavaScript entry point. Build the project
 and database first:
 
 ```bash
-cd /absolute/path/to/digdir-lovdata-mcp
+cd /absolute/path/to/team-kitt/projects/lovdata
 npm ci
 npm run build:db
 npm run build
 ```
 
 Use an absolute path in MCP client configuration. Replace
-`/absolute/path/to/digdir-lovdata-mcp` with your checkout path.
+`/absolute/path/to/team-kitt` with your checkout of `Altinn/team-kitt`.
 
 ### VS Code
 
@@ -57,7 +57,7 @@ mode to use the server:
       "type": "stdio",
       "command": "node",
       "args": [
-        "/absolute/path/to/digdir-lovdata-mcp/dist/index.js"
+        "/absolute/path/to/team-kitt/projects/lovdata/dist/index.js"
       ]
     }
   }
@@ -72,7 +72,7 @@ Then run `MCP: List Servers` from the Command Palette and start
 Add the server with the Codex CLI:
 
 ```bash
-codex mcp add digdir-norwegian-law -- node /absolute/path/to/digdir-lovdata-mcp/dist/index.js
+codex mcp add digdir-norwegian-law -- node /absolute/path/to/team-kitt/projects/lovdata/dist/index.js
 codex mcp list
 ```
 
@@ -81,7 +81,7 @@ Or add it manually to `~/.codex/config.toml`:
 ```toml
 [mcp_servers.digdir-norwegian-law]
 command = "node"
-args = ["/absolute/path/to/digdir-lovdata-mcp/dist/index.js"]
+args = ["/absolute/path/to/team-kitt/projects/lovdata/dist/index.js"]
 startup_timeout_sec = 20
 tool_timeout_sec = 60
 ```
@@ -103,7 +103,7 @@ Add the server:
     "digdir-norwegian-law": {
       "command": "node",
       "args": [
-        "/absolute/path/to/digdir-lovdata-mcp/dist/index.js"
+        "/absolute/path/to/team-kitt/projects/lovdata/dist/index.js"
       ]
     }
   }
@@ -117,7 +117,7 @@ Restart Claude Desktop after saving the file.
 For Claude Code, add it as a local stdio server:
 
 ```bash
-claude mcp add digdir-norwegian-law -- node /absolute/path/to/digdir-lovdata-mcp/dist/index.js
+claude mcp add digdir-norwegian-law -- node /absolute/path/to/team-kitt/projects/lovdata/dist/index.js
 claude mcp list
 ```
 
@@ -130,7 +130,7 @@ project root:
     "digdir-norwegian-law": {
       "command": "node",
       "args": [
-        "/absolute/path/to/digdir-lovdata-mcp/dist/index.js"
+        "/absolute/path/to/team-kitt/projects/lovdata/dist/index.js"
       ]
     }
   }
@@ -238,6 +238,39 @@ In another terminal:
 
 ```bash
 curl http://localhost:3000/health
+```
+
+## Deployment
+
+The workflow `.github/workflows/lovdata-image.yml` in `Altinn/team-kitt` runs
+when `projects/lovdata/` or the workflow file itself changes, and can be run
+manually. It downloads Lovdata publicData, builds the full database (current
+laws, central regulations and Norsk Lovtidend avd. I), runs `npm run validate`
+and builds the Docker image. Only `main` (a push or a manual run) pushes
+`ghcr.io/altinn/lovdata-mcp:<commit-sha>` and `:latest`; pull requests and
+manual runs on other branches only build and validate. Run it manually on `main`
+to refresh the data.
+
+The first push creates the `lovdata-mcp` package in ghcr as private. Someone
+with admin rights on the package must make it public once (package settings,
+Change visibility) before Container Apps can pull it without credentials.
+
+The server runs in Azure Container Apps as `lovdata-mcp` in `kihub-env`
+(resource group `rg-kihub-app`, subscription `Altinn-KITT-TestDev`) with these
+settings:
+
+- External ingress, target port 3000
+- Min and max replicas 1: sessions are kept in memory, so it must run exactly
+  one replica
+- Health probe on `/health`
+- 0.5 vCPU and 1 GiB memory
+
+Deploy a new image with:
+
+```bash
+az containerapp update -g rg-kihub-app -n lovdata-mcp \
+  --subscription Altinn-KITT-TestDev \
+  --image ghcr.io/altinn/lovdata-mcp:<commit-sha>
 ```
 
 The original migration plan files remain in [docs/plan](docs/plan/README.md) for

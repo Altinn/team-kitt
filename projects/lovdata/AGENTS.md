@@ -1,13 +1,17 @@
 # Agent Context
 
-This folder is the standalone workspace for the Digdir Norwegian Law MCP server.
+This folder holds the Digdir Norwegian Law MCP server inside the
+`Altinn/team-kitt` monorepo at `projects/lovdata`.
 
 Current state:
 
-- Planning/instruction files remain useful project history, but this repository
-  should now build and run on its own.
-- Do not rely on files outside this repository.
+- Planning/instruction files remain useful project history, but this project
+  should build and run on its own from this folder.
+- Do not rely on files outside `projects/lovdata`.
 - The generated SQLite database is local build output and is ignored by Git.
+- Hosting target is Azure Container Apps (`kihub-env` in `rg-kihub-app`,
+  subscription `Altinn-KITT-TestDev`) using the Dockerfile in this folder.
+  Vercel is no longer used.
 
 Important locations:
 
