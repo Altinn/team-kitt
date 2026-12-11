@@ -14,6 +14,10 @@ import type {
 export const PUBLICDATA_LIST_URL = 'https://api.lovdata.no/v1/publicData/list';
 export const PUBLICDATA_GET_BASE_URL = 'https://api.lovdata.no/v1/publicData/get';
 
+const REQUEST_TIMEOUT_MS = 60_000;
+// Archives are up to ~70 MB, and the timeout covers the body stream as well.
+const ARCHIVE_TIMEOUT_MS = 10 * 60_000;
+
 export const MVP_DATASETS = [
   'gjeldende-lover.tar.bz2',
   'gjeldende-sentrale-forskrifter.tar.bz2',
@@ -202,17 +206,20 @@ export async function downloadArchive(archive: PublicDataArchive): Promise<strin
   await mkdir(path.dirname(outputPath), { recursive: true });
 
   const url = `${PUBLICDATA_GET_BASE_URL}/${encodeURIComponent(archive.filename)}`;
-  const response = await fetchWithRetry(url);
+  const tmpPath = `${outputPath}.tmp`;
 
-  if (!response.body) {
-    throw new Error(`Lovdata returned an empty response body for ${archive.filename}`);
-  }
+  // The timeout also covers reading the body, so a failed or stalled stream restarts
+  // the whole download (request and .tmp file) rather than only the request.
+  await withRetry(`download ${url}`, async () => {
+    const response = await fetchOk(url, {}, ARCHIVE_TIMEOUT_MS);
 
-  await pipeline(
-    Readable.fromWeb(response.body),
-    createWriteStream(`${outputPath}.tmp`),
-  );
-  await rename(`${outputPath}.tmp`, outputPath);
+    if (!response.body) {
+      throw new Error(`Lovdata returned an empty response body for ${archive.filename}`);
+    }
+
+    await pipeline(Readable.fromWeb(response.body), createWriteStream(tmpPath));
+  });
+  await rename(tmpPath, outputPath);
 
   return outputPath;
 }
@@ -238,36 +245,45 @@ async function fetchJson(url: string): Promise<unknown> {
   return response.json();
 }
 
-async function fetchWithRetry(
-  url: string,
-  init: RequestInit = {},
+async function fetchWithRetry(url: string, init: RequestInit = {}): Promise<Response> {
+  return withRetry(`fetch ${url}`, () => fetchOk(url, init, REQUEST_TIMEOUT_MS));
+}
+
+async function fetchOk(url: string, init: RequestInit, timeoutMs: number): Promise<Response> {
+  const response = await fetch(url, {
+    ...init,
+    signal: AbortSignal.timeout(timeoutMs),
+  });
+
+  if (!response.ok) {
+    throw new Error(`${response.status} ${response.statusText}`);
+  }
+
+  return response;
+}
+
+export async function withRetry<T>(
+  label: string,
+  operation: () => Promise<T>,
   attempts = 3,
-): Promise<Response> {
+  delayMs = 1_000,
+): Promise<T> {
   let lastError: unknown;
 
   for (let attempt = 1; attempt <= attempts; attempt += 1) {
     try {
-      const response = await fetch(url, {
-        ...init,
-        signal: AbortSignal.timeout(60_000),
-      });
-
-      if (response.ok) {
-        return response;
-      }
-
-      lastError = new Error(`${response.status} ${response.statusText}`);
+      return await operation();
     } catch (error) {
       lastError = error;
     }
 
     if (attempt < attempts) {
-      await sleep(1_000 * attempt);
+      await sleep(delayMs * attempt);
     }
   }
 
   throw new Error(
-    `Failed to fetch ${url}: ${lastError instanceof Error ? lastError.message : String(lastError)}`,
+    `Failed to ${label}: ${lastError instanceof Error ? lastError.message : String(lastError)}`,
   );
 }
 
